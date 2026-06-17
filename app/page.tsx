@@ -133,6 +133,15 @@ const projects = [
     size: "large",
     href: "https://github.com/JLucxss/Url-Shortener",
   },
+  {
+    name: "TypeScript S.O.L.I.D",
+    description:
+      "Cinco princípios fundamentais da Programação Orientada a Objetos",
+    tags: ["TypeScript", "Node.js",],
+    accent: "col-span-1 row-span-1",
+    size: "large",
+    href: "https://github.com/JLucxss/typescriptsolid",
+  },
 ];
 
 // Project Card
@@ -400,6 +409,9 @@ export default function Portfolio() {
                 ))}
               </div>
             </motion.a>
+
+            <ProjectCard project={projects[5]} />
+            
           </motion.div>
         </Section>
 
