@@ -94,100 +94,98 @@ const projects = [
     description:
       "Um sistema de controle financeiro pessoal que permite registrar, organizar e visualizar seus gastos de forma simples e eficiente. A aplicação permite cadastrar transações com valor, data, categoria e descrição, além de gerar resumos semanais e mensais para análise financeira. (EM ANDAMENTO)",
     tags: ["NestJS", "TypeScript", "TypeORM", "PostgreSQL"],
-    accent: "col-span-2 row-span-1",
-    size: "small",
     href: "https://github.com/JLucxss/fynhub/tree/main",
+    large: true,
   },
   {
     name: "Consulta CEP",
     description:
       "API para consulta de CEP com integração a ViaCEP, desenvolvida com NestJS.",
     tags: ["TypeScript", "API", "NestJS"],
-    accent: "col-span-1 row-span-1",
-    size: "small",
     href: "https://github.com/JLucxss/consulta-cep-nestjs",
+    large: false,
   },
   {
-    name: "Pomodoro app",
+    name: "Pomodoro App",
     description:
       "App pra gerenciar tempo em ciclos de 25 minutos de foco seguidos por uma pausa de 5 minutos.",
     tags: ["React", "TypeScript", "JavaScript"],
-    accent: "col-span-2 row-span-1",
-    size: "small",
     href: "https://github.com/JLucxss/pomodoro-app",
+    large: false,
   },
   {
     name: "Rest API",
     description: "REST API com NestJS.",
     tags: ["Node.js", "NestJS", "JWT", "PostgreSQL", "Jest"],
-    accent: "col-span-1 row-span-1",
-    size: "small",
     href: "https://github.com/JLucxss/REST_API",
+    large: false,
   },
   {
     name: "Url Shortener",
-    description:
-      "Um sistema basico de encurtador de url.",
-    tags: ["React", "Node.js",],
-    accent: "col-span-1 row-span-1",
-    size: "large",
+    description: "Um sistema basico de encurtador de url.",
+    tags: ["React", "Node.js"],
     href: "https://github.com/JLucxss/Url-Shortener",
+    large: true,
   },
   {
     name: "TypeScript S.O.L.I.D",
     description:
-      "Cinco princípios fundamentais da Programação Orientada a Objetos",
-    tags: ["TypeScript", "Node.js",],
-    accent: "col-span-1 row-span-1",
-    size: "large",
+      "Cinco princípios fundamentais da Programação Orientada a Objetos.",
+    tags: ["TypeScript", "Node.js"],
     href: "https://github.com/JLucxss/typescriptsolid",
+    large: false,
   },
 ];
 
 // Project Card
 
-function ProjectCard({ project }: { project: (typeof projects)[0] }) {
-  const isLarge = project.size === "large";
-
+function ProjectCard({
+  project,
+  className = "",
+}: {
+  project: (typeof projects)[0];
+  className?: string;
+}) {
   return (
     <motion.a
       href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
       variants={fadeUp}
       whileHover={{ scale: 1.015, transition: { duration: 0.2 } }}
       className={`
         group relative flex flex-col justify-between
         bg-zinc-900/60 border border-zinc-800/50 rounded-2xl
-        p-6 overflow-hidden cursor-pointer
+        p-5 sm:p-6 overflow-hidden cursor-pointer min-h-[160px]
         hover:border-zinc-700/70 transition-colors duration-300
-        ${isLarge ? "min-h-[180px]" : "min-h-[160px]"}
-        ${project.accent}
+        ${className}
       `}
     >
-      {/* Subtle gradient orb on hover */}
+      {/* Subtle glow on hover */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
         <div className="absolute -top-10 -right-10 w-40 h-40 bg-zinc-700/10 rounded-full blur-2xl" />
       </div>
 
       <div className="relative z-10">
         <div className="flex items-start justify-between mb-3">
-          <h3 className="text-zinc-100 font-semibold text-base tracking-tight">
+          <h3 className="text-zinc-100 font-semibold text-[15px] tracking-tight leading-snug pr-2">
             {project.name}
           </h3>
           <ArrowUpRight
-            size={16}
+            size={15}
             className="text-zinc-600 group-hover:text-zinc-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-200 shrink-0 mt-0.5"
           />
         </div>
-        <p className="text-zinc-400 text-sm leading-relaxed">
+        <p className="text-zinc-400 text-[13px] sm:text-sm leading-relaxed">
           {project.description}
         </p>
       </div>
 
-      <div className="relative z-10 flex flex-wrap gap-2 mt-5">
+      <div className="relative z-10 flex flex-wrap gap-1.5 mt-5">
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="text-[11px] font-medium text-zinc-500 bg-zinc-800/60 border border-zinc-700/40 px-2.5 py-1 rounded-full"
+            className="text-[11px] font-medium text-zinc-500 bg-zinc-800/60 border border-zinc-700/40 px-2.5 py-[3px] rounded-full"
           >
             {tag}
           </span>
@@ -202,7 +200,7 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
 export default function Portfolio() {
   return (
     <main className="bg-[#0a0a0a] min-h-screen text-zinc-100 antialiased">
-      {/* Noise texture overlay — subtle, premium feel */}
+      {/* Noise texture overlay */}
       <div
         className="fixed inset-0 pointer-events-none z-0 opacity-[0.025]"
         style={{
@@ -217,7 +215,6 @@ export default function Portfolio() {
         <Section>
           <motion.div variants={fadeUp} custom={0}>
             <div className="flex items-center gap-3 mb-6">
-              {/* Presence dot */}
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-50" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -288,9 +285,11 @@ export default function Portfolio() {
             custom={4}
             className="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-xl tracking-[-0.005em]"
           >
-            Estou em constante evolução como desenvolvedor e busco transformar conhecimento em soluções reais.
-             Tenho foco em desenvolvimento backend, APIs REST, bancos de dados e arquitetura de software.
-              Meu objetivo é criar sistemas bem estruturados, fáceis de manter e preparados para crescer.
+            Estou em constante evolução como desenvolvedor e busco transformar
+            conhecimento em soluções reais. Tenho foco em desenvolvimento
+            backend, APIs REST, bancos de dados e arquitetura de software. Meu
+            objetivo é criar sistemas bem estruturados, fáceis de manter e
+            preparados para crescer.
           </motion.p>
         </Section>
 
@@ -300,11 +299,7 @@ export default function Portfolio() {
         {/*SKILLS */}
         <Section>
           <Label>Skills</Label>
-
-          <motion.div
-            variants={stagger}
-            className="flex flex-wrap gap-2.5"
-          >
+          <motion.div variants={stagger} className="flex flex-wrap gap-2.5">
             {skills.map((skill, i) => (
               <motion.span
                 key={skill.label}
@@ -326,92 +321,35 @@ export default function Portfolio() {
         <Section>
           <Label>Projetos Selecionados</Label>
 
-          {/* Bento Grid */}
-          <motion.div
-            variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"
-          >
-            {/* Large card 1 — spans 2 cols on md */}
-            <motion.a
-              href={projects[0].href}
-              variants={fadeUp}
-              whileHover={{ scale: 1.015, transition: { duration: 0.2 } }}
-              className="group relative flex flex-col justify-between bg-zinc-900/60 border border-zinc-800/50 rounded-2xl p-6 overflow-hidden cursor-pointer hover:border-zinc-700/70 transition-colors duration-300 min-h-[180px] md:col-span-2"
-            >
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                <div className="absolute -top-10 -right-10 w-40 h-40 bg-zinc-700/10 rounded-full blur-2xl" />
-              </div>
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-zinc-100 font-semibold text-base tracking-tight">
-                    {projects[0].name}
-                  </h3>
-                  <ArrowUpRight
-                    size={16}
-                    className="text-zinc-600 group-hover:text-zinc-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-200 shrink-0 mt-0.5"
-                  />
-                </div>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  {projects[0].description}
-                </p>
-              </div>
-              <div className="relative z-10 flex flex-wrap gap-2 mt-5">
-                {projects[0].tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[11px] font-medium text-zinc-500 bg-zinc-800/60 border border-zinc-700/40 px-2.5 py-1 rounded-full"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </motion.a>
+          {/*
+            Bento Grid — Mobile First
+            ─────────────────────────
+            Mobile  : cada card ocupa 100% da largura (flex-col)
+            ≥ sm    : linhas flex com flex-wrap; cards com base mínima
+                      garantem que nunca ultrapassem a viewport.
+            A proporção "large" é controlada por flex-[2] vs flex-[1],
+            nunca por col-span (que quebra em grid de 1 coluna).
+          */}
+          <motion.div variants={stagger} className="flex flex-col gap-3">
 
-            {/* Small card — col 3 */}
-            <ProjectCard project={projects[1]} />
+            {/* Linha 1 — FynHub (largo) + Consulta CEP (estreito) */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <ProjectCard project={projects[0]} className="sm:flex-[2]" />
+              <ProjectCard project={projects[1]} className="sm:flex-[1]" />
+            </div>
 
-            {/* Small cards */}
-            <ProjectCard project={projects[2]} />
-            <ProjectCard project={projects[3]} />
+            {/* Linha 2 — Pomodoro + Rest API (iguais) */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <ProjectCard project={projects[2]} className="sm:flex-1" />
+              <ProjectCard project={projects[3]} className="sm:flex-1" />
+            </div>
 
-            {/* Large card 2 — spans 2 cols on md */}
-            <motion.a
-              href={projects[4].href}
-              variants={fadeUp}
-              whileHover={{ scale: 1.015, transition: { duration: 0.2 } }}
-              className="group relative flex flex-col justify-between bg-zinc-900/60 border border-zinc-800/50 rounded-2xl p-6 overflow-hidden cursor-pointer hover:border-zinc-700/70 transition-colors duration-300 min-h-[180px] md:col-span-2"
-            >
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                <div className="absolute -top-10 -right-10 w-40 h-40 bg-zinc-700/10 rounded-full blur-2xl" />
-              </div>
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-zinc-100 font-semibold text-base tracking-tight">
-                    {projects[4].name}
-                  </h3>
-                  <ArrowUpRight
-                    size={16}
-                    className="text-zinc-600 group-hover:text-zinc-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-200 shrink-0 mt-0.5"
-                  />
-                </div>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  {projects[4].description}
-                </p>
-              </div>
-              <div className="relative z-10 flex flex-wrap gap-2 mt-5">
-                {projects[4].tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[11px] font-medium text-zinc-500 bg-zinc-800/60 border border-zinc-700/40 px-2.5 py-1 rounded-full"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </motion.a>
+            {/* Linha 3 — Url Shortener (largo) + TypeScript SOLID (estreito) */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <ProjectCard project={projects[4]} className="sm:flex-[2]" />
+              <ProjectCard project={projects[5]} className="sm:flex-[1]" />
+            </div>
 
-            <ProjectCard project={projects[5]} />
-            
           </motion.div>
         </Section>
 
@@ -441,7 +379,7 @@ export default function Portfolio() {
           <motion.div
             variants={fadeUp}
             custom={2}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="flex flex-col sm:flex-row gap-4"
           >
             <a
               href="https://linkedin.com/in/joão-lucas-44b7742b0"
@@ -449,7 +387,7 @@ export default function Portfolio() {
               rel="noopener noreferrer"
               className="group flex items-center gap-3 rounded-3xl border border-zinc-800/60 bg-zinc-900/60 px-6 py-5 transition hover:border-zinc-700/80 hover:bg-zinc-800/60"
             >
-              <Linkedin size={20} className="text-emerald-400" />
+              <Linkedin size={20} className="text-emerald-400 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-zinc-100">LinkedIn</p>
                 <p className="text-sm text-zinc-500">Conecte-se comigo</p>
@@ -459,7 +397,7 @@ export default function Portfolio() {
               href="mailto:jlucas.silvace@gmail.com"
               className="group flex items-center gap-3 rounded-3xl border border-zinc-800/60 bg-zinc-900/60 px-6 py-5 transition hover:border-zinc-700/80 hover:bg-zinc-800/60"
             >
-              <Mail size={20} className="text-emerald-400" />
+              <Mail size={20} className="text-emerald-400 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-zinc-100">Email</p>
                 <p className="text-sm text-zinc-500">jlucas.silvace@gmail.com</p>
@@ -475,7 +413,7 @@ export default function Portfolio() {
           </p>
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com"
+              href="https://github.com/JLucxss"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -484,7 +422,7 @@ export default function Portfolio() {
               <Github size={14} />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://linkedin.com/in/joão-lucas-44b7742b0"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -494,6 +432,7 @@ export default function Portfolio() {
             </a>
           </div>
         </footer>
+
       </div>
     </main>
   );
